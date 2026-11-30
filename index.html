@@ -54,7 +54,7 @@
         <h2 class="hook-title">停一停，抽一張<br />睇下今日氣場</h2>
         <p class="hook-body">
           訪客都得，唔使登入；登入後今日抽牌可跟帳號。<br />
-          每個裝置每日免費一抽，聽日零晨重置。<br />
+          每個裝置每日免費一抽，香港時間零晨重置。<br />
           抽完可以下載結果卡，傳 WhatsApp 或者加 IG Story。
         </p>
         <p class="chip-label">今日想睇邊方面？</p>
@@ -101,15 +101,20 @@
       </div>
       <article class="result-card" id="result-card" aria-live="polite">
         <div class="result-top">
-          <span class="result-date" id="result-date"></span>
           <span class="result-badge">每日一抽</span>
         </div>
+        <p class="result-date" id="result-date"></p>
         <p class="result-theme" id="result-theme"></p>
         <p class="result-question" id="result-question"></p>
         <div class="result-glyph" id="result-glyph" aria-hidden="true">✧</div>
         <h2 class="result-title" id="result-title"></h2>
-        <p class="result-reading" id="result-reading"></p>
-        <p class="result-nudge" id="result-nudge"></p>
+        <div class="result-body" id="result-body">
+          <p class="result-image" id="result-image"></p>
+          <p class="result-reading" id="result-reading" hidden></p>
+          <p class="result-bridge" id="result-bridge"></p>
+          <p class="result-nudge" id="result-nudge"></p>
+          <p class="result-daynote" id="result-daynote"></p>
+        </div>
         <div class="result-footer">
           <span>每日一抽</span>
           <span class="dot">·</span>
@@ -120,6 +125,7 @@
       </article>
 
       <div class="after-actions" id="after-actions">
+        <p class="after-line" id="after-line" hidden></p>
         <p class="share-hint">下載圖 → 傳 WhatsApp／加 IG Story</p>
         <div class="action-row">
           <button type="button" class="btn btn-primary" id="btn-share">分享</button>
@@ -144,7 +150,7 @@
       <div class="locked-wrap">
         <p class="locked-emoji" aria-hidden="true">🌙</p>
         <h2 class="locked-title">今日已經抽過喇</h2>
-        <p class="locked-body">每個裝置每日免費一抽，聽日零晨重置。<br />可以睇返今日結果，聽日再嚟抽。</p>
+        <p class="locked-body">每個裝置每日免費一抽，香港時間零晨重置。<br />可以睇返今日結果，聽日再嚟抽。</p>
         <button type="button" class="btn btn-primary" id="btn-show-today">睇返今日結果</button>
         <p class="login-soft" id="login-soft-locked" hidden>登入後今日抽牌可跟住帳號（可選，唔強制）。</p>
         <p class="comeback">聽日再嚟 ✨</p>
@@ -154,6 +160,7 @@
     <footer class="site-foot">
       <p>本站內容<strong>僅供娛樂</strong>，唔構成任何人生、感情、財務或健康建議。</p>
       <p>粵語運勢／每日一念娛樂抽牌。圖像為抽象同 emoji，解讀原創。</p>
+      <p>每日一抽以香港時間零晨重置。</p>
       <p class="foot-brand">每日一抽 · 輕量娛樂版</p>
     </footer>
     </div>
@@ -200,6 +207,8 @@
     };
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="calendar.js"></script>
+  <script src="deck.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
