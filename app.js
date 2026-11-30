@@ -12,621 +12,11 @@
   ];
   /** Guest/admin toggle without Firebase: localStorage.setItem('daily-draw-admin-v1','1') */
   const ADMIN_FLAG_KEY = "daily-draw-admin-v1";
-
-  /** Original light entertainment readings — not based on any copyrighted deck. */
-  const READINGS = [
-    {
-      id: "soft-breeze",
-      topics: ["general", "rest", "travel"],
-      glyph: "🌬",
-      title: "微風過隙",
-      reading: "今日適合輕輕放慢半步。唔使急住證明自己，順住感覺做小事，反而會有意外驚喜。",
-      nudge: "今日金句：慢慢嚟，先至快。"
-    },
-    {
-      id: "warm-lamp",
-      topics: ["general", "rest"],
-      glyph: "🕯",
-      title: "燈火微明",
-      reading: "有啲悶唔代表冇進展。你而家累積緊嘅，聽日可能就會用得著。記住對自己溫柔啲。",
-      nudge: "今晚留十分鐘畀自己放空。"
-    },
-    {
-      id: "open-window",
-      topics: ["general", "social", "travel"],
-      glyph: "🪟",
-      title: "窗開一縫",
-      reading: "機會可能以『偶然一句說話』出現。保持好奇，但唔使即刻應承所有事。聽完先決定。",
-      nudge: "今日適合主動打招呼。"
-    },
-    {
-      id: "steady-cup",
-      topics: ["general", "work"],
-      glyph: "☕",
-      title: "杯裡穩陣",
-      reading: "今日節奏偏穩。適合處理積壓嘅雜事，清完台面會突然覺得世界闊咗一點。",
-      nudge: "喝杯水，重置一下心情。"
-    },
-    {
-      id: "spark-note",
-      topics: ["general", "work"],
-      glyph: "✨",
-      title: "一點火花",
-      reading: "靈感會嚟，但好短暫。見到就記低，唔好等『完美時機』。半成品都好過空白。",
-      nudge: "開備忘錄寫三個字都得。"
-    },
-    {
-      id: "quiet-tide",
-      topics: ["general", "rest", "travel"],
-      glyph: "🌊",
-      title: "潮退一刻",
-      reading: "有啲事先放低反而會清楚啲。今日唔適合硬碰硬；轉個角度，路可能自己出現。",
-      nudge: "卡住就散步五分鐘。"
-    },
-    {
-      id: "kind-echo",
-      topics: ["social", "romance"],
-      glyph: "🔔",
-      title: "善意回聲",
-      reading: "你今日講出嚟嘅關心，可能比你想像中更重要。一句『你今日點呀』已經夠溫暖。",
-      nudge: "傳個貼圖畀重要嘅人。"
-    },
-    {
-      id: "clear-path",
-      topics: ["general", "travel"],
-      glyph: "🛤",
-      title: "路標清晰",
-      reading: "心裡其實有答案，只係想要多一次確認。信自己一次啦；小決定都可以練膽。",
-      nudge: "今日做一個『細而爽快』嘅決定。"
-    },
-    {
-      id: "playful-cloud",
-      topics: ["general", "rest"],
-      glyph: "☁",
-      title: "雲端玩笑",
-      reading: "唔好太認真對待所有小煩惱。今日適合用幽默拆解尷尬；笑完之後，事會變輕。",
-      nudge: "睇吓令你開心嘅短片都得。"
-    },
-    {
-      id: "rooted-tree",
-      topics: ["general", "rest"],
-      glyph: "🌳",
-      title: "根深一步",
-      reading: "穩定感嚟自日常小習慣。唔使大改造；一杯水、一個伸展、一封覆完嘅訊息，就夠。",
-      nudge: "完成一件拖延已久嘅小事。"
-    },
-    {
-      id: "silver-thread",
-      topics: ["social", "romance"],
-      glyph: "🧵",
-      title: "銀線相連",
-      reading: "舊朋友或者舊話題可能會翻出嚟。唔使急住重啟關係，真誠回應已經係最好態度。",
-      nudge: "覆訊息前深呼吸一次。"
-    },
-    {
-      id: "moon-pocket",
-      topics: ["general", "rest"],
-      glyph: "🌙",
-      title: "口袋裡的月",
-      reading: "今日適合收藏多過展示。你唔需要即刻被看見；先做好自己嗰份，光會慢慢透出嚟。",
-      nudge: "今日低調做事，效果可能更好。"
-    },
-    {
-      id: "fresh-ink",
-      topics: ["general", "work", "travel"],
-      glyph: "🖋",
-      title: "新墨未乾",
-      reading: "開新頁唔等於丟低過去。帶住有用嘅經驗往前走就得；唔完美都值得開始。",
-      nudge: "寫低一個『今日想試』。"
-    },
-    {
-      id: "gentle-rain",
-      topics: ["rest", "general"],
-      glyph: "🌧",
-      title: "細雨洗塵",
-      reading: "情緒可能有啲起伏，唔使壓抑。畀自己空間感受，雨過之後視野會乾淨啲。",
-      nudge: "今日減少刷手機半小時。"
-    },
-    {
-      id: "bright-coin",
-      topics: ["money"],
-      glyph: "🪙",
-      title: "亮亮小幣",
-      reading: "小確幸以『慳到時間／錢／心機』嘅形式出現。留意細節，會發現自己其實好會打理生活。",
-      nudge: "獎勵自己一件平而開心嘅嘢。"
-    },
-    {
-      id: "shared-umbrella",
-      topics: ["social", "work"],
-      glyph: "☂",
-      title: "共傘一刻",
-      reading: "合作比單打獨鬥更順。今日適合問人借意見，或者主動幫人一把——互惠感會好強。",
-      nudge: "講句『不如一齊諗』。"
-    },
-    {
-      id: "late-bloom",
-      topics: ["general", "work"],
-      glyph: "🌸",
-      title: "遲開的花",
-      reading: "進度慢唔等於失敗。有啲事需要發酵；你已經喺正確方向，只係未到開花日。",
-      nudge: "對進度溫柔啲，繼續行。"
-    },
-    {
-      id: "compass-heart",
-      topics: ["general", "rest", "travel"],
-      glyph: "🧭",
-      title: "心裡指南",
-      reading: "外面聲音好多，但身體同直覺會提點你。覺得累就休，覺得對就試；今日跟感覺行。",
-      nudge: "問自己：邊樣令我輕鬆啲？"
-    },
-    {
-      id: "office-breeze",
-      topics: ["work"],
-      glyph: "🖥",
-      title: "工位微風",
-      reading: "打工氣場偏順但唔係爆發日。適合清 inbox、寫清楚、一次搞掂一件；唔好一次開十個 tab。",
-      nudge: "今日只追一單最緊要。"
-    },
-    {
-      id: "deadline-soft",
-      topics: ["work"],
-      glyph: "⏰",
-      title: "死線軟著陸",
-      reading: "有壓力唔代表要硬撐。拆細步驟、提早交一截，反而有餘地呼吸。呢個只係娛樂提醒。",
-      nudge: "寫低三步就開波。"
-    },
-    {
-      id: "meeting-pause",
-      topics: ["work"],
-      glyph: "🎙",
-      title: "會前一息",
-      reading: "今日傾事前，畀自己三十秒整理重點。講少啲廢話、聽多啲，會顯得更穩陣。",
-      nudge: "開會前喝口水先。"
-    },
-    {
-      id: "inbox-zero-ish",
-      topics: ["work", "digital"],
-      glyph: "📥",
-      title: "半個清空",
-      reading: "唔使追求完美清空。揀五封最阻住你嘅覆完，已經算今日大勝。",
-      nudge: "覆完就關通知半小時。"
-    },
-    {
-      id: "colleague-tea",
-      topics: ["work", "social"],
-      glyph: "🧋",
-      title: "工友一杯",
-      reading: "職場人際適合輕輕維護：請杯嘢飲、講句多謝，已夠用。唔使硬做社交達人。",
-      nudge: "今日主動講一次『多謝晒』。"
-    },
-    {
-      id: "after-work-border",
-      topics: ["work", "rest"],
-      glyph: "🚪",
-      title: "放工界線",
-      reading: "今日適合畫一條溫柔界線：放工後唔即刻回工訊。休息都係生產力一部分（娛樂講法）。",
-      nudge: "返到屋企先換件衫再睇電話。"
-    },
-    {
-      id: "slow-crush",
-      topics: ["romance"],
-      glyph: "💌",
-      title: "慢熱心動",
-      reading: "姻緣心情偏慢熱。唔使急住定性；多留意對方細微善意，自己都真誠就好。",
-      nudge: "回覆可以溫柔，唔使急住長篇。"
-    },
-    {
-      id: "self-date",
-      topics: ["romance", "rest"],
-      glyph: "🪞",
-      title: "同自己約會",
-      reading: "今日最穩陣係對自己好啲。單身定拍緊拖都一樣：先把自己情緒安頓好，先有多餘去愛人。",
-      nudge: "安排一件只為自己開心嘅小事。"
-    },
-    {
-      id: "text-courage",
-      topics: ["digital", "romance", "social"],
-      glyph: "📱",
-      title: "傳訊小勇",
-      reading: "想講嘅說話可能卡喺草稿。精簡一句真心話就夠；今日唔適合寫長篇辯論。",
-      nudge: "傳完就放低電話五分鐘。"
-    },
-    {
-      id: "warm-boundary",
-      topics: ["romance", "social"],
-      glyph: "🛡",
-      title: "溫柔界線",
-      reading: "關係入面可以溫柔拒絕。講『今日唔得，但我想改日』，已經係成熟同關心。",
-      nudge: "練習一句唔傷人嘅『唔好意思』。"
-    },
-    {
-      id: "old-playlist",
-      topics: ["rest", "general"],
-      glyph: "🎧",
-      title: "舊歌翻熱",
-      reading: "日常情緒會被一首舊歌輕輕拉返正面。畀自己沉浸十分鐘，唔使解釋點解開心。",
-      nudge: "播返你熟悉嗰張歌單。"
-    },
-    {
-      id: "tidy-corner",
-      topics: ["general", "rest"],
-      glyph: "🧹",
-      title: "一角整齊",
-      reading: "環境亂，心都會嘈。今日只執一個角落：枱面、背包或者相簿，已經夠清爽。",
-      nudge: "計時十五分鐘，時間到就停。"
-    },
-    {
-      id: "walk-loop",
-      topics: ["rest", "travel"],
-      glyph: "🚶",
-      title: "行個圈",
-      reading: "卡住就行。唔使跑遠；樓下轉兩圈，腦會自動換氣，好多『大件事』會變細。",
-      nudge: "唔帶耳機都試吓，聽吓周圍。"
-    },
-    {
-      id: "nap-permission",
-      topics: ["rest"],
-      glyph: "😴",
-      title: "准假小睡",
-      reading: "今日氣場偏休息向。二十分鐘小休好過硬撐到頭痕；醒返先再處理難題。",
-      nudge: "定鬧鐘，唔好一瞓就通宵。"
-    },
-    {
-      id: "screen-dim",
-      topics: ["digital", "rest"],
-      glyph: "🔅",
-      title: "螢幕調暗",
-      reading: "資訊太多會令選擇困難。今日適合減少刷 feed，專心一件眼前事，效率反而升。",
-      nudge: "睡前一小時少睇刺眼藍光。"
-    },
-    {
-      id: "stretch-reset",
-      topics: ["rest"],
-      glyph: "🧘",
-      title: "伸展重置",
-      reading: "身體提點你停低。膊頭、腰、眼都要休息；三分鐘伸展已經係對自己負責。",
-      nudge: "企起身望遠方二十秒。"
-    },
-    {
-      id: "friend-checkin",
-      topics: ["social"],
-      glyph: "🗣",
-      title: "朋友報到",
-      reading: "社交唔使盛大。一句『食咗未』『忙唔忙』，已經維持住連結。今日適合輕量聯絡。",
-      nudge: "揀一個好耐冇傾嘅人報到。"
-    },
-    {
-      id: "small-gather",
-      topics: ["social"],
-      glyph: "🍽",
-      title: "細聚剛好",
-      reading: "大型局可能攰；兩三個人傾偈反而更對題。質素高過人數。",
-      nudge: "約個短局，講明『一小時都得』。"
-    },
-    {
-      id: "listen-mode",
-      topics: ["social", "romance"],
-      glyph: "👂",
-      title: "聽多講少",
-      reading: "今日你嘅價值可能係聽。畀人講完，再問一句跟進，關係會暖咗一截。",
-      nudge: "對話入面少插咀一次。"
-    },
-    {
-      id: "group-chat-mute",
-      topics: ["digital", "social"],
-      glyph: "🔕",
-      title: "群組靜音",
-      reading: "社交能量有限。暫時靜音嘈群組唔係絕交，係保護注意力；有重要會有人私訊你。",
-      nudge: "今日只回真正需要你嘅對話。"
-    },
-    {
-      id: "pocket-change",
-      topics: ["money"],
-      glyph: "💵",
-      title: "袋裡零錢",
-      reading: "錢途話題今日只適合輕描淡寫：留意小開支、記低一筆都得。唔係投資建議，純娛樂心情牌。",
-      nudge: "今日買嘢前停三秒問『真係要？』。"
-    },
-    {
-      id: "receipt-tidy",
-      topics: ["money"],
-      glyph: "🧾",
-      title: "單據收拾",
-      reading: "適合整理帳目同訂閱。發現多餘支出會有種『執返把米』嘅爽；同樣只係生活娛樂提示。",
-      nudge: "取消一個你唔再用嘅訂閱都得。"
-    },
-    {
-      id: "value-over-price",
-      topics: ["money"],
-      glyph: "🏷",
-      title: "抵唔抵心水",
-      reading: "今日買嘢睇『值唔值得開心』多過平唔平。一件用得著嘅，好過一堆閒置。",
-      nudge: "購物清單只留三項。"
-    },
-    {
-      id: "side-hustle-seed",
-      topics: ["money", "work"],
-      glyph: "🌱",
-      title: "副業一粒種",
-      reading: "若你有小念頭，今日只適合落一粒種子：筆記、草圖、問一個人。唔使即刻變生意。",
-      nudge: "寫低『下一步最小動作』。"
-    },
-    {
-      id: "aura-glow",
-      topics: ["general"],
-      glyph: "🌟",
-      title: "氣場微光",
-      reading: "今日整體氣場平穩偏亮。唔使強求大運；做好本分、對人客氣，已經好睇。",
-      nudge: "出門整理一下儀容，心情會跟住升。"
-    },
-    {
-      id: "fog-lift",
-      topics: ["general", "travel"],
-      glyph: "🌤",
-      title: "霧氣散開",
-      reading: "早段可能矇查查，午後會清楚啲。重要事先排後段，或者分段做，會順啲。",
-      nudge: "難題留到你精神最好嗰段。"
-    },
-    {
-      id: "lucky-detail",
-      topics: ["general", "travel"],
-      glyph: "🔎",
-      title: "細節小運",
-      reading: "好運藏喺細節：準時、覆得清楚、帶備雨傘嗰類。大喜大悲唔係今日主題。",
-      nudge: "檢查返明日要用嘅嘢。"
-    },
-    {
-      id: "patience-token",
-      topics: ["general", "travel"],
-      glyph: "⏳",
-      title: "耐心代幣",
-      reading: "等多一陣往往更啱。今日逼出來嘅答案未必最好；畀過程多半日發酵。",
-      nudge: "想即時回覆嘅，先存草稿。"
-    },
-    {
-      id: "courage-sip",
-      topics: ["general", "travel"],
-      glyph: "🧋",
-      title: "勇氣一口",
-      reading: "你差嘅可能只係一口勇氣。細挑戰先：發言、報名、問價——細步都算前進。",
-      nudge: "今日只做一件『有啲驚但安全』嘅事。"
-    },
-    {
-      id: "home-nest",
-      topics: ["rest"],
-      glyph: "🏠",
-      title: "屋企築巢",
-      reading: "適合留喺舒適圈充電：煮啲簡單、換床單、或者純粹躺平發夢。社交可以改日。",
-      nudge: "整返個舒服角落畀自己。"
-    },
-    {
-      id: "morning-light",
-      topics: ["general", "rest"],
-      glyph: "☀",
-      title: "朝早薄光",
-      reading: "若你起得早，今日前段效率特別好。捉住清晨做最難嗰件，午後就可以鬆啲。",
-      nudge: "起床後先飲水再掂電話。"
-    },
-    {
-      id: "evening-wind-down",
-      topics: ["rest", "general"],
-      glyph: "🌇",
-      title: "黃昏收線",
-      reading: "傍晚適合收工收心。列低『明日先做』，今日就放手；瞓得好，聽日先有氣場。",
-      nudge: "寫三件『今日夠喇』再瞓。"
-    },
-    {
-      id: "laugh-reset",
-      topics: ["social", "general"],
-      glyph: "😄",
-      title: "笑完重置",
-      reading: "正經太耐會繃緊。今日准許自己傻傻地笑一輪；情緒重置之後，判斷會準啲。",
-      nudge: "同可靠嘅人分享一件搞笑事。"
-    },
-    {
-      id: "no-compare",
-      topics: ["digital", "general"],
-      glyph: "⚖",
-      title: "唔好比較",
-      reading: "見到人哋高光好易焦慮。今日提醒：你睇到嘅係精華剪輯；返返自己節奏就得。",
-      nudge: "刷完動態就伸懶腰離開。"
-    },
-    {
-      id: "tiny-win",
-      topics: ["general", "work"],
-      glyph: "🏅",
-      title: "細細勝利",
-      reading: "大目標太遠就收割小勝利。寄出、覆完、出門準時——每件都值得在心裡鼓掌。",
-      nudge: "今晚列低今日三件做到嘅事。"
-    },
-    {
-      id: "weather-ok",
-      topics: ["travel", "general"],
-      glyph: "☂",
-      title: "天氣隨緣",
-      reading: "外面點都好，心態可以自備遮同防曬。今日少投訴天氣，多問自己『我可以點舒服啲』。",
-      nudge: "出門前睇一眼天氣就夠。"
-    },
-    {
-      id: "notebook-friend",
-      topics: ["general", "rest"],
-      glyph: "📓",
-      title: "筆記做朋友",
-      reading: "腦入面轉圈嘅嘢，寫出嚟會停低。唔使靚字；亂寫都係同自己傾偈。",
-      nudge: "寫五句『而家我覺得…』。"
-    }
-  ];
-
-  const FOOD_READINGS = [
-    {
-      id: "food-hot-wok",
-      glyph: "🔥",
-      title: "鑊氣一口",
-      reading: "今日適合有鑊氣、熱辣或者煎炒嘅嘢。想食咩香口就跟感覺行，唔好迫自己清淡。呢個只係娛樂提示，唔係營養或醫療建議。",
-      nudge: "附近茶餐廳或者你熟悉嗰檔，已經好啱。"
-    },
-    {
-      id: "food-warm-bowl",
-      glyph: "🍜",
-      title: "暖笠笠一碗",
-      reading: "今日想要一碗熱嘅：湯粉麵、粥或者燉湯。慢慢食，當係停低休息，唔使研究大餐。",
-      nudge: "揀暖胃、步驟少嘅一碗就得。"
-    },
-    {
-      id: "food-fresh",
-      glyph: "🥗",
-      title: "清爽一口",
-      reading: "今日口感偏向清爽：蒸嘢、青菜、水果或者清湯都得。身體想淡啲就聽佢，唔使勉強重口味。",
-      nudge: "加碟熟菜，食得自在就好。"
-    },
-    {
-      id: "food-neighbour",
-      glyph: "🏪",
-      title: "街坊味道",
-      reading: "唔使搵新餐廳。附近熟食、茶記、平時那檔已經啱今日。熟口熟面，反而最順。",
-      nudge: "行去你第一時間諗到嗰間。"
-    },
-    {
-      id: "food-share",
-      glyph: "🥢",
-      title: "同人分享",
-      reading: "今日食嘢適合一齊：叫多一味分、或者約人飲茶開餐。分享比獨食更對題。",
-      nudge: "問句「今晚一齊食？」"
-    },
-    {
-      id: "food-gut",
-      glyph: "💭",
-      title: "聽肚說話",
-      reading: "你其實知想食咩，只係選擇困難。第一個閃過腦海嘅就係答案，唔好刷餐牌刷到肚餓加躁。",
-      nudge: "唔好睇 menu 超過三分鐘。"
-    },
-    {
-      id: "food-sweet",
-      glyph: "🍰",
-      title: "小小甜",
-      reading: "可以獎勵自己一件甜品或者平時少食嘅小食。一次開心就得，唔使有罪惡感，亦唔係叫你日日咁。",
-      nudge: "一份細的已經夠甜。"
-    },
-    {
-      id: "food-home",
-      glyph: "🍚",
-      title: "家常一碟",
-      reading: "簡單家常味道會更舒服：白飯、碟熟菜、或者屋企口味。唔使為咗『食咩好』而複雜化。",
-      nudge: "返屋企食，或者叫平時那款都得。"
-    },
-    {
-      id: "food-cha-chaan",
-      glyph: "🍞",
-      title: "茶記經典",
-      reading: "今日適合茶餐廳那套：奶茶、多士、扒餐或者常餐。快捷穩陣，唔使研究打卡位。",
-      nudge: "點你平時嗰款就好。"
-    },
-    {
-      id: "food-congee",
-      glyph: "🥣",
-      title: "粥粉親密",
-      reading: "胃口一般就選粥、粉、麵輕食。易入口、少抉擇，適合想靜靜食一餐嘅日子。",
-      nudge: "加隻蛋或者青菜已經夠豐富。"
-    },
-    {
-      id: "food-siu-mei",
-      glyph: "🍖",
-      title: "燒味解饞",
-      reading: "想香口可以考慮燒味配飯、或者熟悉嘅烤肉類。適量就好；娛樂提示唔係叫你暴食。",
-      nudge: "配碟青菜，平衡啲更舒服。"
-    },
-    {
-      id: "food-seafood-light",
-      glyph: "🦐",
-      title: "海味清蒸",
-      reading: "今日口味可偏清蒸海鮮或蒸蛋蒸肉餅嗰類。少油少醬，食完身會輕啲嘅感覺。",
-      nudge: "唔使大餐，小份已經啱。"
-    },
-    {
-      id: "food-spicy-careful",
-      glyph: "🌶",
-      title: "微辣提神",
-      reading: "想醒神可以微辣：麻辣燙、咖哩、或者加少少辣椒。知自己胃唔掂就減辣，聽身體。",
-      nudge: "辣完記得飲夠水。"
-    },
-    {
-      id: "food-dimsum",
-      glyph: "🥟",
-      title: "點心節奏",
-      reading: "適合嘆茶食點心、或者外賣小籠包燒賣。細件多樣，邊食邊傾，氣氛會好。",
-      nudge: "唔好一次叫到滿枱。"
-    },
-    {
-      id: "food-street",
-      glyph: "🌮",
-      title: "街頭小食",
-      reading: "今日可以街邊小食頂住：魚蛋、雞蛋仔、壽司卷之類。解饞為主，之後再補正餐都得。",
-      nudge: "企喺檔口食完就走，都係一種儀式。"
-    },
-    {
-      id: "food-veggie-day",
-      glyph: "🥦",
-      title: "綠意一餐",
-      reading: "想清新可以多菜少肉：沙律、煮菜飯、又或者純素選擇。跟喜好，唔使勉強。",
-      nudge: "加蛋白質（蛋豆奶）更有飽腹感。"
-    },
-    {
-      id: "food-hotpot-share",
-      glyph: "🍲",
-      title: "火鍋圍爐",
-      reading: "人多適合火鍋／麻辣燙／一人鍋。邊煮邊傾，今日主題係一齊暖胃多過精緻擺盤。",
-      nudge: "先湯底後肉，唔好一次撈晒。"
-    },
-    {
-      id: "food-breakfast-all",
-      glyph: "🍳",
-      title: "早餐思維",
-      reading: "無論幾點，都可以用『早餐邏輯』：簡單、熟口、快手。三明治、粥、蛋治都得。",
-      nudge: "唔好空腹做大事，先墊啲嘢。"
-    },
-    {
-      id: "food-leftover-magic",
-      glyph: "🍱",
-      title: "隔夜魔法",
-      reading: "雪櫃有貨就變陣：翻熱、加蛋、配飯。慳錢慳時間，都係今日小確幸（純娛樂）。",
-      nudge: "加熱要熱透，食得安心。"
-    },
-    {
-      id: "food-soup-first",
-      glyph: "🥘",
-      title: "先喝口湯",
-      reading: "一餐由湯開始會穩陣啲：例湯、清湯、或者即沖都得。暖胃之後先決定主食。",
-      nudge: "湯唔使貴，暖就得。"
-    },
-    {
-      id: "food-delivery-ok",
-      glyph: "🛵",
-      title: "外賣無罪",
-      reading: "今日攰就叫外賣，唔使自責。揀熟悉店、少選症，食完洗碗都交畀未來嘅你。",
-      nudge: "收藏店只留三間，點得快。"
-    },
-    {
-      id: "food-fruit-cut",
-      glyph: "🍎",
-      title: "果切補水",
-      reading: "正餐之間可以果切、豆腐花、或者清飲料頂住。輕食唔係紀律訓練，係聽口渴同想清爽。",
-      nudge: "切好放雪櫃，伸手就有。"
-    },
-    {
-      id: "food-comfort-carb",
-      glyph: "🥐",
-      title: "碳水安慰",
-      reading: "情緒需要安慰劑時，麵包、飯、粉都可以。適量開心就得；呢度唔提供飲食治療建議。",
-      nudge: "配蛋白質或蔬菜，飽得更久。"
-    },
-    {
-      id: "food-late-night-soft",
-      glyph: "🌙",
-      title: "宵夜從輕",
-      reading: "若真係肚餓先宵夜：粥、麵、牛奶餅乾嗰類輕食。唔好太油太撐，瞓得會好啲。",
-      nudge: "食完刷刷牙再瞓。"
-    }
-  ];
+  /** Breath + shuffle + reveal gap + title hold stays about 3–4s. Reduced motion skips the hold. */
+  const BREATH_MS = 800;
+  const SHUFFLE_MS = 1600;
+  const REVEAL_GAP_MS = 450;
+  const TITLE_HOLD_MS = 500;
 
   const els = {
     home: document.getElementById("view-home"),
@@ -649,7 +39,12 @@
     resultGlyph: document.getElementById("result-glyph"),
     resultTitle: document.getElementById("result-title"),
     resultReading: document.getElementById("result-reading"),
+    resultImage: document.getElementById("result-image"),
+    resultBridge: document.getElementById("result-bridge"),
     resultNudge: document.getElementById("result-nudge"),
+    resultDaynote: document.getElementById("result-daynote"),
+    resultBody: document.getElementById("result-body"),
+    afterLine: document.getElementById("after-line"),
     resultCard: document.getElementById("result-card"),
     intention: document.getElementById("intention-input"),
     themeChips: document.getElementById("theme-chips"),
@@ -852,8 +247,16 @@
           title: state.reading.title,
           glyph: state.reading.glyph,
           reading: state.reading.reading,
+          image: state.reading.image || "",
+          bridge: state.reading.bridge || "",
           nudge: state.reading.nudge,
-          id: state.reading.id
+          id: state.reading.id,
+          dayLine: state.reading.dayLine || "",
+          dayNote: state.reading.dayNote || "",
+          askLabel: state.reading.askLabel || "",
+          aiLayer: !!state.reading.aiLayer,
+          lean: state.reading.lean || "",
+          drawnAt: state.reading.drawnAt || ""
         },
         updatedAt: Date.now()
       }, { merge: true });
@@ -882,7 +285,15 @@
         glyph: meta.glyph || "✦",
         title: meta.title || "今日一抽",
         reading: meta.reading || "（已從帳號同步今日結果）",
-        nudge: meta.nudge || "僅供娛樂"
+        image: meta.image || "",
+        bridge: meta.bridge || "",
+        nudge: meta.nudge || "僅供娛樂",
+        dayLine: meta.dayLine || "",
+        dayNote: meta.dayNote || "",
+        askLabel: meta.askLabel || "",
+        aiLayer: !!meta.aiLayer,
+        lean: meta.lean || "wait",
+        drawnAt: meta.drawnAt || ""
       };
       const state = {
         date: meta.date,
@@ -960,20 +371,11 @@
   }
 
   function todayKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return HKCalendar.todayKey();
   }
 
   function yesterdayKey() {
-    const d = new Date();
-    d.setDate(d.getDate() - 1);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return HKCalendar.yesterdayKey();
   }
 
   function formatDisplayDate(iso) {
@@ -1036,6 +438,7 @@
     // Leave today's saved draw in localStorage. Only drop an in-flight animation.
     drawTicket += 1;
     drawing = false;
+    clearTimeout(revealBody._t);
     showView("home");
     refreshAiCreditsUI();
     try {
@@ -1045,58 +448,10 @@
     }
   }
 
-  /** Free local topic keywords — no AI / no paid API. */
-  const TOPIC_KEYWORDS = {
-    travel: /旅行|旅遊|出差|出國|出埠|去旅行|機票|機場|酒店|旅館|住宿|簽證|護照|行李|背包|自由行|跟團|度假|渡假|景點|打卡遊|名古屋|東京|大阪|京都|北海道|台灣|日本|韓國|泰國|歐洲|美國|\bhotel\b|\bflight\b|\bairport\b|\btravel\b|\btrip\b|\bvisa\b|\bpassport\b|\bluggage\b|\bnagoya\b|\btokyo\b|\bosaka\b/i,
-    money: /錢|金錢|財運|理財|儲蓄|存款|投資|股票|基金|保險|保單|保費|薪水|人工|出糧|薪金|工資|學費|租金|按揭|貸款|卡數|開支|消費|買唔買|抵唔抵|平唔平|貴唔貴|\bbudget\b|\bsalary\b|\binsurance\b|\binvest\b|\bmoney\b|\bprice\b|\bcost\b|\bpay\b/i,
-    work: /打工|上班|返工|放工|職場|同事|老闆|老細|會議|deadline|死線|加班|\bOT\b|inbox|performance|interview|面試|轉工|辭職|\bproject\b|專案|報告|\bKPI\b|工作/i,
-    romance: /戀愛|愛情|姻緣|拍拖|分手|暗戀|心動|表白|約會|男女朋友|伴侶|另一半|\bcrush\b|\blove\b|\bdate\b|\bdating\b|\brelationship\b/i,
-    social: /朋友|友情|聚會|約人|社交|人際|見面|傾偈|傾計|同學|\bfriend\b|\bparty\b|\bgather\b/i,
-    rest: /休息|瞓覺|瞓唔著|疲倦|好攰|壓力|焦慮|健康|身體|運動|散步|冥想|放假|\bholiday\b|\brest\b|\bsleep\b|\btired\b|\bstress\b|\brelax\b/i,
-    digital: /電話|手機|WhatsApp|訊息|短訊|傳訊|回覆|覆訊|Instagram|\bIG\b|Facebook|\bFB\b|群組|通知|刷機|上網|\bemail\b|\btext\b|\bmessage\b|\bdm\b/i
-  };
-
-  const THEME_TOPICS = {
-    "打工": ["work"],
-    "姻緣心情": ["romance"],
-    "今日氣場": [],
-    "今日食咩": ["food"]
-  };
-
-  function isFoodAsk(question, theme) {
-    if ((theme || "") === "今日食咩") return true;
-    return /食|餐|餸|餓|肚餓|開餐|宵夜|早餐|午餐|晚餐|下午茶|飲茶|點心|外賣|煮飯|煮餐|菜單|餐單|eat/i.test(question || "");
-  }
-
-  function detectTopics(question, theme) {
-    const q = question || "";
-    const found = [];
-    const keys = Object.keys(TOPIC_KEYWORDS);
-    for (let i = 0; i < keys.length; i++) {
-      const topic = keys[i];
-      if (TOPIC_KEYWORDS[topic].test(q)) found.push(topic);
-    }
-    const themeExtra = THEME_TOPICS[theme || ""] || [];
-    for (let j = 0; j < themeExtra.length; j++) {
-      const t = themeExtra[j];
-      if (t !== "food" && found.indexOf(t) === -1) found.push(t);
-    }
-    return found;
-  }
-
-  function readingMatchesTopics(item, topics) {
-    if (!topics || !topics.length) return true;
-    const tags = item.topics || ["general"];
-    for (let i = 0; i < topics.length; i++) {
-      if (tags.indexOf(topics[i]) !== -1) return true;
-    }
-    return false;
-  }
-
   function recentAvoidIds() {
     const avoid = new Set();
     const hist = loadHistory().slice(0, 7);
-    const all = READINGS.concat(FOOD_READINGS);
+    const all = DailyDeck.READINGS.concat(DailyDeck.FOOD_READINGS);
     for (let i = 0; i < hist.length; i++) {
       const row = hist[i];
       if (row && row.id) {
@@ -1115,12 +470,25 @@
     return avoid;
   }
 
-  function pickFromPool(pool, avoid) {
-    let candidates = pool.filter(function (item) { return !avoid.has(item.id); });
-    if (!candidates.length) candidates = pool.slice();
-    if (!candidates.length) return null;
-    const idx = Math.floor(Math.random() * candidates.length);
-    return candidates[idx];
+  function pickReading(question, theme) {
+    return DailyDeck.pickReading(question, theme, recentAvoidIds());
+  }
+
+  function stampReading(reading, when) {
+    const moment = when || new Date();
+    const day = HKCalendar.annotate(moment, reading.lean || "wait");
+    reading.dayLine = day.line;
+    reading.dayNote = day.note;
+    reading.day = {
+      lunar: day.lunar,
+      ganzhi: day.ganzhi,
+      shichen: day.shichen,
+      solar: day.solar,
+      solarTag: day.solarTag,
+      key: day.key
+    };
+    reading.drawnAt = moment.toISOString();
+    return reading;
   }
 
 
@@ -1185,34 +553,47 @@
     return q !== DEFAULT_QUESTION;
   }
 
-  function normalizeAiReading(raw) {
-    if (!raw || typeof raw !== "object") return null;
-    const idRaw = raw.id != null ? String(raw.id) : "";
-    const id = idRaw.indexOf("ai-") === 0 ? idRaw : ("ai-" + (idRaw || String(Date.now())));
-    const reading = {
-      id: id,
-      glyph: raw.glyph || "✦",
-      title: raw.title || "今日一抽",
-      reading: raw.reading || "",
-      nudge: raw.nudge || "",
-      topics: Array.isArray(raw.topics) ? raw.topics : []
-    };
-    if (!reading.reading) return null;
-    return reading;
+  function applyAiLayer(stock, raw) {
+    const layer = raw && raw.reading && typeof raw.reading === "object" ? raw.reading : raw;
+    if (!layer || typeof layer !== "object") return null;
+    const reading = String(layer.reading || "").trim();
+    const nudge = String(layer.nudge || "").trim();
+    const bridge = String(layer.bridge || "").trim();
+    if (!reading || !nudge || !bridge) return null;
+    if (layer.title && layer.title !== stock.title) return null;
+    if (DailyDeck.hasBanned(reading) || DailyDeck.hasBanned(nudge) || DailyDeck.hasBanned(bridge)) return null;
+    const size = DailyDeck.countChars(reading);
+    if (size < 40 || size > 180) return null;
+    return Object.assign({}, stock, {
+      reading: reading,
+      bridge: bridge,
+      nudge: nudge,
+      image: "",
+      aiLayer: true
+    });
   }
 
-  async function fetchAiReading(question, theme) {
+  async function fetchAiReading(stock, question, theme) {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(function () {
       if (controller) controller.abort();
     }, AI_TIMEOUT_MS);
+    const day = stock.day || {};
     try {
       const res = await fetch(AI_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: normalizeQuestion(question),
-          theme: theme || DEFAULT_THEME
+          theme: theme || DEFAULT_THEME,
+          title: stock.title,
+          stock: (stock.image || "") + (stock.bridge || ""),
+          lunar: day.lunar || "",
+          ganzhi: day.ganzhi || "",
+          shichen: day.shichen || "",
+          solar: day.solar || "",
+          solarTag: day.solarTag || "",
+          dayLine: stock.dayLine || ""
         }),
         signal: controller ? controller.signal : undefined
       });
@@ -1228,9 +609,9 @@
           error: (data && data.error) || ("http-" + res.status)
         };
       }
-      const reading = normalizeAiReading(data.reading);
-      if (!reading) return { ok: false, error: "empty-reading" };
-      return { ok: true, reading: reading, source: data.source || "ai" };
+      const layered = applyAiLayer(stock, data);
+      if (!layered) return { ok: false, error: "shape" };
+      return { ok: true, reading: layered, source: data.source || "ai" };
     } catch (e) {
       const name = e && e.name ? e.name : "";
       return {
@@ -1243,72 +624,36 @@
   }
 
   /**
-   * Resolve a reading: optional free AI first, else keyword pool.
+   * Always draw a stock card first. AI, if used, only rewrites that card's words.
    * Returns { reading, source: "ai"|"keyword", fallback: null|"limit"|"error" }
    */
   async function resolveReading(question, theme) {
+    const drawnAt = new Date();
+    const stock = stampReading(pickReading(question, theme), drawnAt);
     if (!shouldTryAi(question, theme)) {
-      return {
-        reading: pickReading(question, theme),
-        source: "keyword",
-        fallback: null
-      };
+      return { reading: stock, source: "keyword", fallback: null };
     }
     if (aiCreditsLeft() <= 0) {
       refreshAiCreditsUI();
-      return {
-        reading: pickReading(question, theme),
-        source: "keyword",
-        fallback: "limit"
-      };
+      return { reading: stock, source: "keyword", fallback: "limit" };
     }
-    const ai = await fetchAiReading(question, theme);
+    const ai = await fetchAiReading(stock, question, theme);
     if (ai.ok && ai.reading) {
       bumpAiUsage();
       refreshAiCreditsUI();
       return { reading: ai.reading, source: "ai", fallback: null };
     }
-    return {
-      reading: pickReading(question, theme),
-      source: "keyword",
-      fallback: "error"
-    };
-  }
-
-  function pickReading(question, theme) {
-    if (isFoodAsk(question, theme)) {
-      return pickFromPool(FOOD_READINGS, recentAvoidIds());
-    }
-    const avoid = recentAvoidIds();
-    const topics = detectTopics(question, theme);
-    // Quirky / no keyword hit → full general pool (still anti-repeat). Never force a topic.
-    if (!topics.length) {
-      return pickFromPool(READINGS, avoid);
-    }
-    const aligned = READINGS.filter(function (item) {
-      return readingMatchesTopics(item, topics);
-    });
-    let picked = pickFromPool(aligned, avoid);
-    if (picked) return picked;
-    // Soft fallback: prefer general-tagged, then full pool
-    const generalish = READINGS.filter(function (item) {
-      const tags = item.topics || [];
-      return tags.indexOf("general") !== -1;
-    });
-    picked = pickFromPool(generalish, avoid);
-    if (picked) return picked;
-    return pickFromPool(READINGS, avoid);
+    return { reading: stock, source: "keyword", fallback: "error" };
   }
 
   function alignReading(state) {
     if (!state || !state.reading) return state;
-    // Keep a successful Workers AI card across refresh /「睇返今日」.
-    // Food keyword realignment is only for non-AI cards that landed in the wrong pool.
+    if (state.reading.aiLayer) return state;
     if (String(state.reading.id || "").indexOf("ai-") === 0) return state;
-    const wantFood = isFoodAsk(state.question, state.theme);
-    const isFood = FOOD_READINGS.some((item) => item.id === state.reading.id);
-    if (wantFood && !isFood) {
-      state.reading = pickReading(state.question, state.theme);
+    const intent = DailyDeck.resolveIntent(state.question, state.theme);
+    const isFood = DailyDeck.FOOD_READINGS.some((item) => item.id === state.reading.id);
+    if (intent.deck === "food" && !isFood) {
+      state.reading = stampReading(pickReading(state.question, state.theme), new Date());
       saveState(state);
       recordHistory(state);
     }
@@ -1363,21 +708,69 @@
     return (on && on.getAttribute("data-theme")) || DEFAULT_THEME;
   }
 
-  function fillResult(reading, dateIso, question, theme) {
+  function setText(node, value) {
+    if (!node) return;
+    node.textContent = value || "";
+  }
+
+  function fillAfterLine(nudge) {
+    if (!els.afterLine) return;
+    if (!nudge) {
+      els.afterLine.textContent = "";
+      els.afterLine.hidden = true;
+      return;
+    }
+    els.afterLine.hidden = false;
+    const action = String(nudge).replace(/。$/, "");
+    els.afterLine.textContent = "抽完未完：呢張牌今日最想你做嘅係「" + action + "」。做咗就算完成今日一抽。";
+  }
+
+  function revealBody(animate) {
+    if (!els.resultCard) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearTimeout(revealBody._t);
+    if (!animate || reduce) {
+      els.resultCard.classList.remove("is-title-hold");
+      return;
+    }
+    els.resultCard.classList.add("is-title-hold");
+    revealBody._t = setTimeout(function () {
+      els.resultCard.classList.remove("is-title-hold");
+    }, TITLE_HOLD_MS);
+  }
+
+  function fillResult(reading, dateIso, question, theme, options) {
     const q = normalizeQuestion(question);
     const t = theme || DEFAULT_THEME;
-    els.resultDate.textContent = formatDisplayDate(dateIso);
-    if (els.resultTheme) els.resultTheme.textContent = t;
+    const opts = options || {};
+    setText(els.resultDate, reading.dayLine || formatDisplayDate(dateIso));
+    if (els.resultTheme) els.resultTheme.textContent = reading.askLabel || t;
     els.resultQuestion.textContent = q === DEFAULT_QUESTION ? DEFAULT_QUESTION : `你嘅一念：『${q}』`;
     els.resultGlyph.textContent = reading.glyph;
     els.resultTitle.textContent = reading.title;
-    els.resultReading.textContent = reading.reading;
-    els.resultNudge.textContent = reading.nudge;
+    const layered = !!reading.aiLayer;
+    const hasImage = !layered && !!reading.image;
+    if (els.resultImage) {
+      els.resultImage.hidden = !hasImage;
+      els.resultImage.textContent = hasImage ? reading.image : "";
+    }
+    if (els.resultReading) {
+      els.resultReading.hidden = hasImage;
+      els.resultReading.textContent = hasImage ? "" : (reading.reading || "");
+    }
+    if (els.resultBridge) {
+      els.resultBridge.hidden = !reading.bridge;
+      els.resultBridge.textContent = reading.bridge || "";
+    }
+    setText(els.resultNudge, reading.nudge);
+    setText(els.resultDaynote, reading.dayNote);
+    fillAfterLine(reading.nudge);
     if (els.resultCard) {
       els.resultCard.classList.remove("is-revealing");
       void els.resultCard.offsetWidth;
       els.resultCard.classList.add("is-revealing");
     }
+    revealBody(!!opts.reveal);
     showStreak(dateIso);
     renderHistory(dateIso);
   }
@@ -1411,7 +804,7 @@
     showView("draw");
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = reduceMotion ? 80 : 800;
+    const wait = reduceMotion ? 80 : BREATH_MS;
     setTimeout(() => {
       els.btnDraw.disabled = false;
       els.btnDraw.textContent = "或者撳呢度抽";
@@ -1444,7 +837,7 @@
     const resolvePromise = resolveReading(q, th);
     const date = today;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = reduceMotion ? 200 : 1600;
+    const wait = reduceMotion ? 200 : SHUFFLE_MS;
 
     setTimeout(function () {
       if (ticket !== drawTicket) return;
@@ -1462,12 +855,12 @@
           fallback = resolved.fallback;
           source = resolved.source || "keyword";
         } catch (e) {
-          reading = pickReading(q, th);
+          reading = stampReading(pickReading(q, th), new Date());
           fallback = "error";
           source = "keyword";
         }
         if (!reading) {
-          reading = pickReading(q, th);
+          reading = stampReading(pickReading(q, th), new Date());
           fallback = fallback || "error";
           source = "keyword";
         }
@@ -1484,13 +877,13 @@
         saveState(state);
         recordHistory(state);
         if (_fbUser) pushReadingMeta(state);
-        fillResult(reading, date, state.question, state.theme);
+        fillResult(reading, date, state.question, state.theme, { reveal: true });
         showView("result");
         drawing = false;
         if (fallback === "limit" || fallback === "error") {
           showToast("今日一念 AI 額用完，改用牌庫對題");
         }
-      }, reduceMotion ? 50 : 450);
+      }, reduceMotion ? 50 : REVEAL_GAP_MS);
     }, wait);
   }
 
@@ -1499,17 +892,23 @@
     if (!state) return "";
     const r = state.reading;
     const question = normalizeQuestion(state.question);
-    const theme = state.theme || DEFAULT_THEME;
-    return [
-      "🔮【今日一抽占卜結果】",
-      `🌙 主題：${theme}`,
-      `❓ 我嘅一念：${question}`,
-      `🎴 今日抽到：${r.title}`,
-      `💬 解讀：${r.reading}${r.nudge ? " " + r.nudge : ""}`,
-      "——",
-      "（僅供娛樂）聽日再嚟抽啦 🌙",
-      SITE_URL
-    ].join("\n");
+    const themeLine = r.askLabel || state.theme || DEFAULT_THEME;
+    const lines = [
+      "【今日一抽】",
+      r.dayLine || formatDisplayDate(state.date),
+      `主題：${themeLine}`,
+      `一念：${question}`,
+      `牌：${r.title}`
+    ];
+    if (r.aiLayer && r.reading) lines.push(r.reading);
+    else if (r.image) lines.push(r.image);
+    if (r.bridge) lines.push(r.bridge);
+    if (!r.aiLayer && !r.image && r.reading) lines.push(r.reading);
+    if (r.nudge) lines.push("提示：" + r.nudge);
+    if (r.dayNote) lines.push(r.dayNote);
+    lines.push("（僅供娛樂）");
+    lines.push(SITE_URL);
+    return lines.join("\n");
   }
 
   function copyResult() {
@@ -1550,6 +949,7 @@
       return;
     }
     showToast("整緊結果卡…");
+    card.classList.remove("is-title-hold");
     html2canvas(card, {
       backgroundColor: "#141225",
       scale: 2,

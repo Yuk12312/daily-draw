@@ -1,0 +1,17 @@
+{
+  // PREVIEW ONLY. Do not deploy over production Worker "daily-draw-ai".
+  // This name is intentionally different. Run wrangler only when Yuk asks for a preview deploy.
+  "name": "daily-draw-ai-preview",
+  "main": "daily-draw-ai-preview.js",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

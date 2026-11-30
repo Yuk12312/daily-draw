@@ -438,12 +438,47 @@ body {
 
 .result-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   color: var(--muted);
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   margin-bottom: 8px;
+}
+
+.result-date {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.result-image,
+.result-bridge,
+.result-reading {
+  margin: 0 0 10px;
+  color: #ddd4f5;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.result-daynote {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.result-card.is-title-hold .result-body {
+  opacity: 0;
+}
+
+.after-line {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
 .result-badge {
@@ -712,6 +747,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .result-card.is-revealing .result-glyph { animation: none; }
+  .result-card.is-title-hold .result-body { opacity: 1; }
 }
 
 /* History */

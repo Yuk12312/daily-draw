@@ -71,7 +71,9 @@ python3 -m http.server 8766 --bind 0.0.0.0
 接 Cloudflare Worker（Workers AI）做貼題粵語結果卡；**key 唔放前端**。
 
 - Endpoint：`POST https://daily-draw-ai.yuk-daily-draw.workers.dev/`
-- Body：`{ "question": "...", "theme": "..." }`
+- Body：`{ "question", "theme", "title", "stock", "lunar", "ganzhi", "shichen", "solar", "dayLine" }`
+- 先抽牌庫一張，保留牌名同 glyph；Worker 只可回 `{ reading, nudge, bridge }`。舊版若無 `bridge` 就當失敗，退回原牌加日辰註
+- 預覽 Worker 腳本喺 `worker/daily-draw-ai-preview.js`（名稱 `daily-draw-ai-preview`）。**唔好部署去正式 `daily-draw-ai`**
 - 何時試 AI：用戶打咗自訂「今日一念」（`question !== DEFAULT_QUESTION`）。主題掣（今日氣場／打工／姻緣心情／今日食咩）**只用固定牌庫，唔打 AI**
 - 空白一念 → 唔打 AI，直接關鍵字／牌庫（跟所選主題）
 - 本機每日限 **5** 次 AI（`localStorage`，跟裝置、HK 日期 `todayKey()`）
